@@ -1,5 +1,9 @@
 # Skillinabox
 
+<p align="center">
+  <img src="src-tauri/icons/icon.png" alt="Skillinabox app icon" width="160">
+</p>
+
 Cross-platform desktop manager for installing, enabling, disabling, updating, inspecting, and uninstalling AI Agent skills on **Windows** and **Linux**, built with **Tauri v2**, **React**, **TypeScript**, **Tailwind CSS**, and **Rust**.
 
 Designed with a high-density **Solarized Dark** interface (`#002b36` / `#073642` surfaces, `#eee8d5` / `#93a1a1` typography, `#2aa198` active accent, `#b58900` warning/update accent).
