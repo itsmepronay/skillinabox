@@ -7,8 +7,16 @@ dist-ssr/
 *.local
 
 # Rust / Tauri build artifacts
+target/
 src-tauri/target/
 src-tauri/gen/schemas/
+
+# Local design exports & scratch files
+design-ref/
+scratch/
+*.tmp
+*.bak
+SHA256SUMS.txt
 
 # Logs & OS files
 npm-debug.log*
