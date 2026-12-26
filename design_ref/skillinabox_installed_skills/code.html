@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skillinabox — Installed Skills</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#002b36',
+        'on-background': '#eee8d5',
+        'surface': '#002b36',
+        'on-surface': '#eee8d5',
+        'surface-container-low': '#04303c',
+        'surface-container': '#073642',
+        'surface-container-high': '#0c404d',
+        'surface-container-highest': '#124c5b',
+        'on-surface-variant': '#93a1a1',
+        'outline': '#586e75',
+        'outline-variant': '#164653',
+        'primary': '#2aa198',
+        'on-primary': '#002b36',
+        'primary-container': '#0d4a49',
+        'on-primary-container': '#89f5ea',
+        'secondary': '#b58900',
+        'on-secondary': '#002b36',
+        'secondary-container': '#3f2e00',
+        'on-secondary-container': '#ffdf9b',
+        'success': '#859900',
+        'on-success': '#002b36',
+        'success-container': '#203600',
+        'on-success-container': '#c8e655',
+        'error': '#dc322f',
+        'on-error': '#ffffff',
+        'error-container': '#4f1110',
+        'on-error-container': '#ffb4ab',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px fixed) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- App Mark + OS Badge -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary-container border border-primary flex items-center justify-center text-on-primary-container">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Skillinabox</span>
+          </div>
+          <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Linux XFCE</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider mb-gutter-xs" data-design-text-token="label-sm">Workspace</span>
+          <a href="../installed-skills/InstalledSkills.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Installed Skills</span>
+          </a>
+          <a href="../install-skill-drawer/InstallSkillDrawer.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Install / Discover</span>
+          </a>
+          <a href="../agent-paths/AgentPathsRegistry.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">folder_managed</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Agent Paths</span>
+          </a>
+          <a href="#lockfile-logs" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lockfile &amp; Logs</span>
+          </a>
+        </nav>
+
+        <!-- Quick Filter by Target Agent/Directory -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider mb-gutter-xs" data-design-text-token="label-sm">Target Agents</span>
+          <button type="button" data-agent-filter="all" class="agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-body text-body-md" data-design-text-token="body-md">All Agents</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">6</span>
+          </button>
+          <button type="button" data-agent-filter="Antigravity" class="agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="flex items-center gap-gutter-sm font-body text-body-md" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              Antigravity
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </button>
+          <button type="button" data-agent-filter="Codex" class="agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="flex items-center gap-gutter-sm font-body text-body-md" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              Codex
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </button>
+          <button type="button" data-agent-filter="Claude Code" class="agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="flex items-center gap-gutter-sm font-body text-body-md" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+              Claude Code
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </button>
+          <button type="button" data-agent-filter=".agents/skills" class="agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="flex items-center gap-gutter-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant" aria-hidden="true"></span>
+              .agents/skills
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Status Pill -->
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between px-gutter-sm py-2 rounded bg-surface border border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Git Ready</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 tracked</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar -->
+      <header class="h-14 shrink-0 bg-surface-container border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <!-- Search Input -->
+          <div class="relative w-full max-w-sm">
+            <span class="material-symbols-outlined text-base text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="skill-search" type="search" placeholder="Search skills, repos, or paths..." aria-label="Search skills, repos, or paths" class="w-full pl-8 pr-3 py-1.5 rounded bg-surface text-on-surface placeholder-outline border border-outline-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <!-- Status Filter Chips -->
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter by status">
+            <!-- COMPONENT: chip-filter-active -->
+            <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-status-filter="all" aria-pressed="true" type="button" class="status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">All</span>
+            </button>
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-status-filter="enabled" aria-pressed="false" type="button" class="status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Enabled</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-status-filter="disabled" aria-pressed="false" type="button" class="status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Disabled</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-status-filter="updates" aria-pressed="false" type="button" class="status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Updates</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Scan Now</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../install-skill-drawer/InstallSkillDrawer.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Install Skill</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section">
+        <!-- Compact Summary Strip -->
+        <section aria-label="Skill inventory summary" class="grid grid-cols-4 gap-gutter-md">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Skills</h2>
+              <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">deployed_code</span>
+            </header>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Active Links</h2>
+              <span class="material-symbols-outlined text-base text-success" aria-hidden="true">link</span>
+            </header>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">11</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Updates Available</h2>
+              <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">system_update_alt</span>
+            </header>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">2</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Conflicts / Warnings</h2>
+              <span class="material-symbols-outlined text-base text-on-error-container" aria-hidden="true">warning</span>
+            </header>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</p>
+          </article>
+        </section>
+
+        <!-- Installed Skills Grid (2-column responsive) -->
+        <section aria-label="Installed skills" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Installed Skills</h1>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Lockfile: skills-lock.json (synced 2m ago)</span>
+          </div>
+
+          <div id="skills-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Skill Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="rust-tauri-ipc" data-skill-status="enabled" data-skill-update="false" data-skill-agents="Antigravity,Codex" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">rust-tauri-ipc</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v2.1.0 · a4f9c12</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">GitHub</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Typed Tauri v2 IPC command bindings, state serialization, and capability checks.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Antigravity
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Codex
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle rust-tauri-ipc" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Enabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for rust-tauri-ipc" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Skill Card 2 (Update Available) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="tailwind-solarized-tokens" data-skill-status="enabled" data-skill-update="true" data-skill-agents="Antigravity,Claude Code,.agents/skills" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">tailwind-solarized-tokens</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v1.4.2 · 8b3e091</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm border border-secondary" data-design-text-token="mono-sm">v1.5.0 ready</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">GitHub</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Enforces Solarized Dark semantic color tokens and WCAG AA contrast checks.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Antigravity
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Claude Code
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    .agents/skills
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle tailwind-solarized-tokens" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Enabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <!-- COMPONENT: button-update -->
+                  <button data-component-id="button-update" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 py-1 rounded bg-secondary text-on-secondary hover:opacity-90 transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">system_update_alt</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Update</span>
+                  </button>
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for tailwind-solarized-tokens" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Skill Card 3 (Local) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="git-worktree-flow" data-skill-status="enabled" data-skill-update="false" data-skill-agents="Claude Code,Codex" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">git-worktree-flow</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v0.9.4 · c72d11a</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Local</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Automates isolated git worktree creation and cleanup for parallel agent tasks.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Claude Code
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Codex
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle git-worktree-flow" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Enabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for git-worktree-flow" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Skill Card 4 (Update Available) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="postgres-schema-diff" data-skill-status="enabled" data-skill-update="true" data-skill-agents="Codex,.agents/skills" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">postgres-schema-diff</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v1.2.0 · 3f19b44</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm border border-secondary" data-design-text-token="mono-sm">v1.3.1 ready</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">GitHub</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Generates idempotent SQL migration plans from Drizzle and Prisma schema diffs.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    Codex
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                    .agents/skills
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle postgres-schema-diff" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Enabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button data-component-id="button-update" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-2.5 py-1 rounded bg-secondary text-on-secondary hover:opacity-90 transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">system_update_alt</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Update</span>
+                  </button>
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for postgres-schema-diff" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Skill Card 5 (Disabled, Zip) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="playwright-cdp-audit" data-skill-status="disabled" data-skill-update="false" data-skill-agents="Antigravity" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">playwright-cdp-audit</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v0.4.0 · archive</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Zip</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Headless Chromium accessibility, layout overflow, and console error verification.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface-variant border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+                    Antigravity
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle playwright-cdp-audit" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline-variant transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-0.5 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Disabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for playwright-cdp-audit" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Skill Card 6 (Conflict / Broken Symlink) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-skill-name="python-uv-workspace" data-skill-status="enabled" data-skill-update="false" data-skill-agents="Claude Code,.agents/skills" class="skill-card h-full bg-surface-container border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">python-uv-workspace</h3>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant font-mono text-mono-sm border border-outline-variant" data-design-text-token="mono-sm">v1.0.3 · e91a002</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-error-container text-on-error-container font-mono text-mono-sm" data-design-text-token="mono-sm">Symlink drift</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">GitHub</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-1" data-design-text-token="body-md">
+                  Manages monorepo Python virtualenvs, ruff linting, and pytest discovery via uv.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                    Claude Code
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface text-on-surface border border-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    .agents/skills
+                  </span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle python-uv-workspace" class="skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Enabled</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="inspect-btn inline-flex items-center gap-1 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspect SKILL.md</span>
+                  </button>
+                  <button type="button" aria-label="More actions for python-uv-workspace" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">more_vert</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive SKILL.md Inspector Drawer (Hidden by default) -->
+  <dialog id="inspect-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="inspect-title" class="bg-surface-container text-on-surface border-l border-outline-variant p-0 w-full max-w-lg m-0 ml-auto min-h-[1024px] backdrop:bg-surface/80" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="inspect-title" class="font-mono text-mono-md text-on-surface font-bold" data-design-text-token="mono-md">rust-tauri-ipc/SKILL.md</h2>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manifest &amp; deployment targets</span>
+      </div>
+      <button id="close-inspect" type="button" aria-label="Close inspector" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-xl flex flex-col gap-gutter-md">
+      <pre class="p-gutter-md rounded bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed">---
+name: rust-tauri-ipc
+version: 2.1.0
+source: github.com/tauri-apps/agent-skills
+---
+
+# Tauri v2 IPC &amp; Capabilities
+
+- Use typed `#[tauri::command]` handlers.
+- Validate window capability scopes in `capabilities/default.json`.</pre>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('skill-search');
+      const statusChips = document.querySelectorAll('.status-chip');
+      const agentBtns = document.querySelectorAll('.agent-filter-btn');
+      const cards = document.querySelectorAll('.skill-card');
+      const drawer = document.getElementById('inspect-drawer');
+      const inspectTitle = document.getElementById('inspect-title');
+      const closeInspect = document.getElementById('close-inspect');
+
+      let activeStatus = 'all';
+      let activeAgent = 'all';
+      let searchQuery = '';
+
+      function applyFilters() {
+        cards.forEach((card) => {
+          const name = (card.dataset.skillName || '').toLowerCase();
+          const status = card.dataset.skillStatus;
+          const hasUpdate = card.dataset.skillUpdate === 'true';
+          const agents = card.dataset.skillAgents || '';
+
+          const matchesSearch = !searchQuery || name.includes(searchQuery) || agents.toLowerCase().includes(searchQuery);
+          const matchesStatus =
+            activeStatus === 'all' ||
+            (activeStatus === 'enabled' && status === 'enabled') ||
+            (activeStatus === 'disabled' && status === 'disabled') ||
+            (activeStatus === 'updates' && hasUpdate);
+          const matchesAgent = activeAgent === 'all' || agents.split(',').includes(activeAgent);
+
+          card.hidden = !(matchesSearch && matchesStatus && matchesAgent);
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      statusChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeStatus = chip.dataset.statusFilter;
+          statusChips.forEach((c) => {
+            const isActive = c === chip;
+            c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            c.className = isActive
+              ? 'status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change ease-state-change cursor-pointer'
+              : 'status-chip inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer';
+          });
+          applyFilters();
+        });
+      });
+
+      agentBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeAgent = btn.dataset.agentFilter;
+          agentBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change cursor-pointer'
+              : 'agent-filter-btn flex items-center justify-between px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer';
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.skill-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggle.setAttribute('aria-checked', String(next));
+          const card = toggle.closest('.skill-card');
+          card.dataset.skillStatus = next ? 'enabled' : 'disabled';
+          const label = toggle.nextElementSibling;
+          const thumb = toggle.firstElementChild;
+          if (next) {
+            toggle.className = 'skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change ease-state-change cursor-pointer';
+            thumb.className = 'inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change';
+            label.textContent = 'Enabled';
+            label.className = 'font-label text-label-sm text-on-surface';
+          } else {
+            toggle.className = 'skill-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline-variant transition-colors duration-state-change ease-state-change cursor-pointer';
+            thumb.className = 'inline-block h-3.5 w-3.5 translate-x-0.5 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change';
+            label.textContent = 'Disabled';
+            label.className = 'font-label text-label-sm text-on-surface-variant';
+          }
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.skill-card');
+          inspectTitle.textContent = card.dataset.skillName + '/SKILL.md';
+          drawer.showModal();
+        });
+      });
+
+      closeInspect.addEventListener('click', () => drawer.close());
+    })();
+  </script>
+
+
+</body></html>
