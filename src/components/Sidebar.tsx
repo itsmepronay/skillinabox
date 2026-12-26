@@ -4,6 +4,7 @@ import {
   FileCode2,
   FolderGit2,
   Layers,
+  Settings,
 } from 'lucide-react';
 import type { AgentFilter, NavSection, OsInfo } from '../types/skillinabox';
 
@@ -30,6 +31,7 @@ const NAV_ITEMS: { id: NavSection; label: string; icon: typeof Layers }[] = [
   { id: 'discover', label: 'Install / Discover', icon: Download },
   { id: 'paths', label: 'Agent Paths', icon: FolderGit2 },
   { id: 'lockfile', label: 'Lockfile & Logs', icon: FileCode2 },
+  { id: 'preferences', label: 'Preferences', icon: Settings },
 ];
 
 const DOT_CLASSES: Record<NonNullable<AgentFilterOption['dotColor']>, string> = {

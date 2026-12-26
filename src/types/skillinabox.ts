@@ -15,7 +15,7 @@ export type {
   SkillsLockfile,
 } from '../lib/skillinabox';
 
-export type NavSection = 'installed' | 'discover' | 'paths' | 'lockfile';
+export type NavSection = 'installed' | 'discover' | 'paths' | 'lockfile' | 'preferences';
 
 export type AgentFilter = 'all' | string;
 

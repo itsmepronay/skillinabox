@@ -14,6 +14,7 @@ interface SkillCardProps {
   onToggleEnabled: (skill: SkillRecord, nextEnabled: boolean) => void;
   onInspect: (skill: SkillRecord) => void;
   onUpdate: (skillId: string) => void;
+  onRepair: (skill: SkillRecord, lockEntry?: LockfileEntry) => void;
   onRequestUninstall: (skill: SkillRecord, lockEntry?: LockfileEntry) => void;
 }
 
@@ -49,6 +50,7 @@ export function SkillCard({
   onToggleEnabled,
   onInspect,
   onUpdate,
+  onRepair,
   onRequestUninstall,
 }: SkillCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,23 +75,36 @@ export function SkillCard({
       <div className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <h3 className="font-mono text-[13px] font-medium text-on-surface truncate">
+            <button
+              type="button"
+              onClick={() => onInspect(skill)}
+              className="font-mono text-[13px] font-medium text-on-surface hover:text-primary text-left truncate cursor-pointer"
+              title="Inspect SKILL.md and package files"
+            >
               {skill.name}
-            </h3>
+            </button>
             {versionLabel && (
               <span className="px-1.5 py-0.5 rounded-sm bg-surface text-on-surface-variant border border-outline-variant font-mono text-[11px] leading-[14px]">
                 {versionLabel}
               </span>
             )}
             {skill.status === 'conflict' && (
-              <span className="px-1.5 py-0.5 rounded-sm bg-error-container text-on-error-container border border-error/60 font-mono text-[11px] leading-[14px]">
+              <button
+                type="button"
+                onClick={() => onRepair(skill, lockEntry)}
+                className="px-1.5 py-0.5 rounded-sm bg-error-container text-on-error-container border border-error/60 font-mono text-[11px] leading-[14px] cursor-pointer hover:border-error"
+              >
                 Conflict
-              </span>
+              </button>
             )}
             {skill.status === 'missing' && (
-              <span className="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container border border-secondary/60 font-mono text-[11px] leading-[14px]">
+              <button
+                type="button"
+                onClick={() => onRepair(skill, lockEntry)}
+                className="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container border border-secondary/60 font-mono text-[11px] leading-[14px] cursor-pointer hover:border-secondary"
+              >
                 Missing SKILL.md
-              </span>
+              </button>
             )}
           </div>
 

@@ -7,7 +7,7 @@ interface LockfileViewProps {
   lockfile: SkillsLockfile | null;
   busySkillId: string | null;
   onRefreshLockfile: () => Promise<void>;
-  onUpdateSkill: (skillId: string) => Promise<void>;
+  onUpdateSkill: (skillId: string) => void;
   onRemoveEntry: (skillId: string) => Promise<void>;
 }
 

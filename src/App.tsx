@@ -6,18 +6,24 @@ import {
   CheckCircle2,
   Info,
   Link2,
+  LayoutGrid,
+  Table2,
   ShieldAlert,
   Trash2,
   X,
 } from 'lucide-react';
+import { AppPreferencesView } from './components/AppPreferencesView';
 import { AgentPathsTable } from './components/AgentPathsTable';
+import { ConflictRepairModal } from './components/ConflictRepairModal';
 import { DiscoverView } from './components/DiscoverView';
 import { InspectorDrawer } from './components/InspectorDrawer';
+import { InstalledSkillsTable } from './components/InstalledSkillsTable';
 import { InstallDrawer } from './components/InstallDrawer';
 import { LockfileView } from './components/LockfileView';
 import { Sidebar, type AgentFilterOption } from './components/Sidebar';
 import { SkillCard } from './components/SkillCard';
 import { TopBar } from './components/TopBar';
+import { UpdateDiffDrawer } from './components/UpdateDiffDrawer';
 import {
   classifyBackendError,
   detectAgentPaths,
@@ -40,6 +46,7 @@ import type {
   AgentFilter,
   AgentPathEntry,
   AppBanner,
+  DeployMode,
   InstallDraft,
   InstallGitRequest,
   InstallLocalRequest,
@@ -78,11 +85,36 @@ interface PendingUninstall {
   scope: 'single' | 'all';
 }
 
+interface PendingUpdate {
+  skill?: SkillRecord;
+  entry: LockfileEntry;
+}
+
+interface PendingRepair {
+  skill: SkillRecord;
+  entry?: LockfileEntry;
+}
+
+const DEFAULT_DEPLOY_MODE_KEY = 'skillinabox.defaultDeployMode';
+
+function readDefaultDeployMode(): { mode: DeployMode; error?: string } {
+  try {
+    const stored = window.localStorage.getItem(DEFAULT_DEPLOY_MODE_KEY);
+    return {
+      mode: stored === 'junctionOrSymlink' ? 'junctionOrSymlink' : 'copy',
+    };
+  } catch (err) {
+    return { mode: 'copy', error: formatErrorMessage(err) };
+  }
+}
+
 export function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('installed');
   const [activeAgent, setActiveAgent] = useState<AgentFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [installedView, setInstalledView] = useState<'cards' | 'table'>('cards');
+  const [defaultDeployMode, setDefaultDeployMode] = useState<DeployMode>('copy');
 
   const [osInfo, setOsInfo] = useState<OsInfo | null>(null);
   const [agentPaths, setAgentPaths] = useState<AgentPathEntry[]>([]);
@@ -112,6 +144,8 @@ export function App() {
   const [pendingUninstall, setPendingUninstall] = useState<PendingUninstall | null>(
     null,
   );
+  const [pendingUpdate, setPendingUpdate] = useState<PendingUpdate | null>(null);
+  const [pendingRepair, setPendingRepair] = useState<PendingRepair | null>(null);
 
   const pushBanner = useCallback((banner: AppBanner) => {
     setBanners((prev) => {
@@ -129,6 +163,19 @@ export function App() {
   const clearAllBanners = () => {
     setBanners([]);
   };
+
+  useEffect(() => {
+    const stored = readDefaultDeployMode();
+    setDefaultDeployMode(stored.mode);
+    if (stored.error) {
+      pushBanner({
+        id: `preferences-${Date.now()}`,
+        kind: 'warning',
+        title: 'Preferences Could Not Be Loaded',
+        detail: stored.error,
+      });
+    }
+  }, [pushBanner]);
 
   useEffect(() => {
     if (!pendingUninstall) return;
@@ -280,6 +327,18 @@ export function App() {
       conflictsCount,
     };
   }, [skills, lockfile]);
+  const windowsLayout = osInfo?.os === 'windows';
+  const junctionCount = useMemo(
+    () =>
+      skills.filter((skill) =>
+        ['junction', 'symlink'].includes(skill.linkMode.toLowerCase()),
+      ).length,
+    [skills],
+  );
+  const copyCount = useMemo(
+    () => skills.filter((skill) => skill.linkMode.toLowerCase() === 'copy').length,
+    [skills],
+  );
 
   // Filtered skills for Installed Skills grid
   const filteredSkills = useMemo(() => {
@@ -383,7 +442,7 @@ export function App() {
     }
   };
 
-  const handleUpdateSkill = async (skillId: string) => {
+  const handleUpdateSkill = async (skillId: string): Promise<boolean> => {
     setBusySkillKey(skillId);
     try {
       const res = await updateSkill(skillId);
@@ -407,6 +466,7 @@ export function App() {
         result: 'Updated',
         resultTone: 'success',
       });
+      return true;
     } catch (err) {
       const banner = classifyBackendError(err, `Update ${skillId}`);
       pushBanner(banner);
@@ -417,6 +477,7 @@ export function App() {
         result: 'Failed',
         resultTone: 'error',
       });
+      return false;
     } finally {
       setBusySkillKey(null);
     }
@@ -625,8 +686,40 @@ export function App() {
 
   const handleOpenInstallWithDraft = (draft?: Partial<InstallDraft>) => {
     setInstallError(null);
-    setInstallDraft(draft);
+    setInstallDraft({
+      ...draft,
+      deployMode: draft?.deployMode ?? defaultDeployMode,
+    });
     setInstallDrawerOpen(true);
+  };
+
+  const handleSavePreferences = () => {
+    try {
+      window.localStorage.setItem(DEFAULT_DEPLOY_MODE_KEY, defaultDeployMode);
+      pushBanner({
+        id: `preferences-saved-${Date.now()}`,
+        kind: 'success',
+        title: 'Preferences Saved',
+        detail: 'The default deployment mode will be used for new installs.',
+      });
+    } catch (err) {
+      pushBanner(classifyBackendError(err, 'Save Preferences'));
+    }
+  };
+
+  const requestUninstall = (
+    skill: SkillRecord,
+    lockEntry?: LockfileEntry,
+  ) => {
+    const folderSegment = skill.id.includes(':')
+      ? skill.id.split(':').slice(1).join(':')
+      : skill.id;
+    setPendingUninstall({
+      skill,
+      skillId: lockEntry?.skillId ?? folderSegment,
+      lockEntry,
+      scope: 'single',
+    });
   };
 
   return (
@@ -730,7 +823,7 @@ export function App() {
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
                 <div className="rounded bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
                   <div className="flex items-center justify-between text-[12px] text-on-surface-variant">
-                    <span>Detected Skills</span>
+                    <span>{windowsLayout ? 'Total Skills' : 'Detected Skills'}</span>
                     <Box className="w-4 h-4 text-primary" />
                   </div>
                   <div className="font-headline text-[24px] leading-[28px] font-semibold tabular-nums text-on-surface">
@@ -740,11 +833,13 @@ export function App() {
 
                 <div className="rounded bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
                   <div className="flex items-center justify-between text-[12px] text-on-surface-variant">
-                    <span>Enabled</span>
+                    <span>{windowsLayout ? 'Junctions / Copies' : 'Enabled'}</span>
                     <Link2 className="w-4 h-4 text-success" />
                   </div>
                   <div className="font-headline text-[24px] leading-[28px] font-semibold tabular-nums text-on-surface">
-                    {metrics.enabledCount}
+                    {windowsLayout
+                      ? `${junctionCount} / ${copyCount}`
+                      : metrics.enabledCount}
                   </div>
                 </div>
 
@@ -760,7 +855,7 @@ export function App() {
 
                 <div className="rounded bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
                   <div className="flex items-center justify-between text-[12px] text-on-surface-variant">
-                    <span>Conflicts / Missing</span>
+                    <span>{windowsLayout ? 'Junction Drift / Missing' : 'Conflicts / Missing'}</span>
                     <AlertTriangle className="w-4 h-4 text-error" />
                   </div>
                   <div className="font-headline text-[24px] leading-[28px] font-semibold tabular-nums text-on-surface">
@@ -771,12 +866,53 @@ export function App() {
 
               {/* Section Header */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="font-headline text-headline-md text-on-surface">
-                  Installed Skills
-                </h1>
-                <span className="font-mono text-[11px] text-on-surface-variant">
-                  Lockfile: skills-lock.json ({metrics.trackedCount} tracked)
-                </span>
+                <div>
+                  <h1 className="font-headline text-headline-md text-on-surface">
+                    Installed Skills
+                  </h1>
+                  {windowsLayout && (
+                    <p className="font-mono text-[10px] text-on-surface-variant mt-0.5">
+                      Windows layout · Junctions and copies are shown per target
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] text-on-surface-variant">
+                    Lockfile: skills-lock.json ({metrics.trackedCount} tracked)
+                  </span>
+                  <div
+                    className="inline-flex rounded bg-surface-container border border-outline-variant p-0.5"
+                    role="group"
+                    aria-label="Installed skills layout"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={installedView === 'cards'}
+                      onClick={() => setInstalledView('cards')}
+                      className={`h-7 px-2 rounded-sm text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                        installedView === 'cards'
+                          ? 'bg-primary-container text-on-primary-container'
+                          : 'text-on-surface-variant hover:text-on-surface'
+                      }`}
+                    >
+                      <LayoutGrid className="w-3.5 h-3.5" />
+                      Cards
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={installedView === 'table'}
+                      onClick={() => setInstalledView('table')}
+                      className={`h-7 px-2 rounded-sm text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                        installedView === 'table'
+                          ? 'bg-primary-container text-on-primary-container'
+                          : 'text-on-surface-variant hover:text-on-surface'
+                      }`}
+                    >
+                      <Table2 className="w-3.5 h-3.5" />
+                      Table
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* 2-Column Skill Grid */}
@@ -797,6 +933,31 @@ export function App() {
                     </button>
                   )}
                 </div>
+              ) : installedView === 'table' ? (
+                <InstalledSkillsTable
+                  rows={filteredSkills.map((skill) => {
+                    const lockEntry = findLockEntryForSkill(skill);
+                    return {
+                      skill,
+                      lockEntry,
+                      busy:
+                        busySkillKey === skill.id ||
+                        (lockEntry !== undefined &&
+                          busySkillKey === lockEntry.skillId),
+                    };
+                  })}
+                  onInspect={(skill) => void handleInspect(skill)}
+                  onToggleEnabled={(skill, enabled) =>
+                    void handleToggleEnabled(skill, enabled)
+                  }
+                  onUpdate={(skill, entry) =>
+                    setPendingUpdate({ skill, entry })
+                  }
+                  onRepair={(skill, entry) =>
+                    setPendingRepair({ skill, entry })
+                  }
+                  onUninstall={requestUninstall}
+                />
               ) : (
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md">
                   {filteredSkills.map((skill) => {
@@ -812,18 +973,16 @@ export function App() {
                         busy={isBusy}
                         onToggleEnabled={(s, next) => void handleToggleEnabled(s, next)}
                         onInspect={(s) => void handleInspect(s)}
-                        onUpdate={(id) => void handleUpdateSkill(id)}
-                        onRequestUninstall={(s, entry) => {
-                          const folderSegment = s.id.includes(':')
-                            ? s.id.split(':').slice(1).join(':')
-                            : s.id;
-                          setPendingUninstall({
-                            skill: s,
-                            skillId: entry?.skillId ?? folderSegment,
-                            lockEntry: entry,
-                            scope: 'single',
-                          });
+                        onUpdate={(id) => {
+                          const entry = lockfile?.entries.find(
+                            (item) => item.skillId === id,
+                          );
+                          if (entry) setPendingUpdate({ skill, entry });
                         }}
+                        onRepair={(s, entry) =>
+                          setPendingRepair({ skill: s, entry })
+                        }
+                        onRequestUninstall={requestUninstall}
                       />
                     );
                   })}
@@ -867,8 +1026,25 @@ export function App() {
                   pushBanner(classifyBackendError(err, 'Reload Lockfile'));
                 }
               }}
-              onUpdateSkill={handleUpdateSkill}
+              onUpdateSkill={(skillId) => {
+                const entry = lockfile?.entries.find(
+                  (item) => item.skillId === skillId,
+                );
+                const skill = skills.find(
+                  (item) => findLockEntryForSkill(item)?.skillId === skillId,
+                );
+                if (entry) setPendingUpdate({ skill, entry });
+              }}
               onRemoveEntry={handleRemoveLockfileEntry}
+            />
+          )}
+
+          {activeNav === 'preferences' && (
+            <AppPreferencesView
+              defaultDeployMode={defaultDeployMode}
+              gitAvailable={osInfo?.gitAvailable ?? false}
+              onDeployModeChange={setDefaultDeployMode}
+              onSave={handleSavePreferences}
             />
           )}
         </main>
@@ -897,6 +1073,39 @@ export function App() {
         inspection={inspection}
         onClose={() => setInspectorOpen(false)}
         onOpenExternal={(p) => void handleOpenExternal(p)}
+      />
+
+      <UpdateDiffDrawer
+        skill={pendingUpdate?.skill ?? null}
+        entry={pendingUpdate?.entry ?? null}
+        agentPaths={agentPaths}
+        busy={
+          pendingUpdate !== null &&
+          (busySkillKey === pendingUpdate.entry.skillId ||
+            busySkillKey === pendingUpdate.skill?.id)
+        }
+        onClose={() => setPendingUpdate(null)}
+        onApply={() => {
+          if (!pendingUpdate) return;
+          void handleUpdateSkill(pendingUpdate.entry.skillId).then((success) => {
+            if (success) setPendingUpdate(null);
+          });
+        }}
+      />
+
+      <ConflictRepairModal
+        skill={pendingRepair?.skill ?? null}
+        entry={pendingRepair?.entry}
+        agentPath={
+          pendingRepair
+            ? agentPaths.find((path) => path.id === pendingRepair.skill.agentId)
+            : undefined
+        }
+        onClose={() => setPendingRepair(null)}
+        onOpenFolder={(path) => void handleOpenExternal(path)}
+        onOpenPaths={() => setActiveNav('paths')}
+        onReviewUpdate={(skill, entry) => setPendingUpdate({ skill, entry })}
+        onOpenCopyInstall={handleOpenInstallWithDraft}
       />
 
       {/* Uninstall Confirmation Modal */}
