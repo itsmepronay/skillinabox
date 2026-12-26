@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Solarized Dark Surface & Text Tokens */
+  --sib-background: #002b36;
+  --sib-on-background: #eee8d5;
+  --sib-surface: #002b36;
+  --sib-on-surface: #eee8d5;
+  --sib-surface-container-low: #04303c;
+  --sib-surface-container: #073642;
+  --sib-surface-container-high: #0c404d;
+  --sib-surface-container-highest: #124c5b;
+  --sib-on-surface-variant: #93a1a1;
+  --sib-outline: #586e75;
+  --sib-outline-variant: #164653;
+
+  /* Accents & Semantic Status Tokens */
+  --sib-primary: #2aa198;
+  --sib-on-primary: #002b36;
+  --sib-primary-container: #0d4a49;
+  --sib-on-primary-container: #89f5ea;
+
+  --sib-secondary: #b58900;
+  --sib-on-secondary: #002b36;
+  --sib-secondary-container: #3f2e00;
+  --sib-on-secondary-container: #ffdf9b;
+
+  --sib-success: #859900;
+  --sib-on-success: #002b36;
+  --sib-success-container: #203600;
+  --sib-on-success-container: #c8e655;
+
+  --sib-error: #dc322f;
+  --sib-on-error: #ffffff;
+  --sib-error-container: #4f1110;
+  --sib-on-error-container: #ffb4ab;
+}
+
+@theme {
+  /* Colors */
+  --color-background: var(--sib-background);
+  --color-on-background: var(--sib-on-background);
+  --color-surface: var(--sib-surface);
+  --color-on-surface: var(--sib-on-surface);
+  --color-surface-container-low: var(--sib-surface-container-low);
+  --color-surface-container: var(--sib-surface-container);
+  --color-surface-container-high: var(--sib-surface-container-high);
+  --color-surface-container-highest: var(--sib-surface-container-highest);
+  --color-on-surface-variant: var(--sib-on-surface-variant);
+  --color-outline: var(--sib-outline);
+  --color-outline-variant: var(--sib-outline-variant);
+
+  --color-primary: var(--sib-primary);
+  --color-on-primary: var(--sib-on-primary);
+  --color-primary-container: var(--sib-primary-container);
+  --color-on-primary-container: var(--sib-on-primary-container);
+
+  --color-secondary: var(--sib-secondary);
+  --color-on-secondary: var(--sib-on-secondary);
+  --color-secondary-container: var(--sib-secondary-container);
+  --color-on-secondary-container: var(--sib-on-secondary-container);
+
+  --color-success: var(--sib-success);
+  --color-on-success: var(--sib-on-success);
+  --color-success-container: var(--sib-success-container);
+  --color-on-success-container: var(--sib-on-success-container);
+
+  --color-error: var(--sib-error);
+  --color-on-error: var(--sib-on-error);
+  --color-error-container: var(--sib-error-container);
+  --color-on-error-container: var(--sib-on-error-container);
+
+  /* Typography */
+  --font-headline: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-headline-lg: 22px;
+  --text-headline-lg--line-height: 28px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 16px;
+  --text-headline-md--line-height: 22px;
+  --text-headline-md--letter-spacing: -0.1px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 14px;
+  --text-headline-sm--line-height: 20px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-md: 13px;
+  --text-body-md--line-height: 19px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 17px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 700;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 700;
+
+  --text-mono-md: 12px;
+  --text-mono-md--line-height: 17px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 15px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 20px;
+  --spacing-page-margin: 20px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--sib-surface);
+    color: var(--sib-on-surface);
+  }
+
+  /* Subtle utilitarian scrollbars for Solarized Dark */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sib-outline-variant) var(--sib-surface);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--sib-surface);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--sib-outline-variant);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sib-outline);
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
